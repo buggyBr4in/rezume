@@ -200,7 +200,8 @@ nav.top {
   grid-template-columns: 1.25fr 1fr;
   gap: clamp(20px, 5vw, 60px);
   align-items: center;
-  padding: clamp(8px, 2vw, 16px) 0;
+  /* vertical only: a shorthand here wiped out .wrap's side gutters */
+  padding-block: clamp(8px, 2vw, 16px);
 }
 .hero h1,
 .rz-h {
@@ -420,9 +421,9 @@ footer a:hover {
 }
 
 /* builder */
-.bd .ttl {
+.band.ttl {
   text-align: center;
-  padding: var(--s6) 0;
+  padding: var(--s6) var(--gutter);
 }
 .bd h2 {
   font-size: clamp(22px, 3.6vw, 32px);
@@ -652,16 +653,56 @@ textarea.pill {
     padding: var(--s5) 18px;
   }
 }
+/* print / Save as PDF */
+@page {
+  size: A4;
+  margin: 14mm;
+}
 @media print {
+  /* hide everything that is not the resume (toolbar buttons, nav, footer, builder buttons) */
   nav.top,
   footer,
-  --s5
-  .np {
+  .tb,
+  .np,
+  .btn,
+  button {
     display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .wrap {
+    max-width: none;
+    padding: 0;
   }
   .paper {
     box-shadow: none;
     margin: 0;
     max-width: none;
+    padding: 0;
+    font-size: 12pt;
+  }
+  /* keep the two-column Modern layout even if the print width is narrow */
+  .t-modern {
+    grid-template-columns: 62mm 1fr;
+    gap: 8mm;
+  }
+  .t-modern aside {
+    padding: 8mm 5mm;
+  }
+  .t-modern main {
+    padding: 8mm 0;
+  }
+  .t-modern aside {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .paper .it,
+  .paper p {
+    break-inside: avoid;
+  }
+  .paper h2 {
+    break-after: avoid;
   }
 }
