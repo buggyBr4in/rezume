@@ -34,6 +34,15 @@ const save = () => {
     localStorage.setItem("rezume", JSON.stringify(D));
   } catch (e) {}
 };
+const wipe = () => {
+  if (!confirm("This will erase all your resume details from this device. Continue?"))
+    return false;
+  try {
+    localStorage.removeItem("rezume");
+  } catch (e) {}
+  D = blank();
+  return true;
+};
 const here = location.pathname.split("/").pop() || "index.html";
 if ($("#nav")) {
   $("#nav").outerHTML =
@@ -166,7 +175,7 @@ function builder() {
       `<div class="wrap np" style="padding-top:10px;padding-bottom:30px"><button class="btn" data-add="1">+ ${s.add}</button></div>`;
   if (s.k)
     h += `<div class="band fb"><div class="wrap"><label for="sk">Type a skill and press Enter:</label>${inp("sk", "")}<div style="margin-top:12px"><button class="btn" data-sk="1">Add skill</button></div><div>${D.skills.map((x, i) => `<span class="chip">${esc(x)}<button data-rs="${i}" aria-label="Remove">×</button></span>`).join("")}</div></div></div><div class="gap"></div>`;
-  h += `<div class="band next"><div class="wrap">${n > 1 ? `<a class="bk" href="create.html?s=${n - 1}">← Back</a>` : ""}<button data-next="1">${n < 8 ? "NEXT PAGE" : "BUILD MY RESUME"}</button></div></div>`;
+      h += `<div class="band next"><div class="wrap">${n > 1 ? `<a class="bk" href="create.html?s=${n - 1}">← Back</a>` : ""}<button data-next="1">${n < 8 ? "NEXT PAGE" : "BUILD MY RESUME"}</button><button class="btn alt wipe" data-wipe="1">Clear my data</button></div></div>`;
   $("#bd").innerHTML = h;
 }
 function valid() {
@@ -241,6 +250,8 @@ function initBuilder() {
       D.skills.splice(+d.rs, 1);
       save();
       builder();
+    } else if (d.wipe) {
+        if (wipe()) location.href = "create.html";
     } else if (d.sk) addSk();
     else if (d.next) {
       if (n === 1 && !valid()) {
@@ -350,7 +361,7 @@ function initPreview() {
         ([k, n]) =>
           `<button class="btn ${D.tpl === k ? "on" : ""}" data-use="${k}">${n}</button>`,
       ).join("") +
-      '<span style="flex:1"></span><a class="btn" href="create.html">Edit details</a><button class="btn" data-pdf="1">Download PDF</button>';
+      '<span style="flex:1"></span><a class="btn" href="create.html">Edit details</a><button class="btn" data-pdf="1">Download PDF</button><button class="btn alt" data-wipe="1">Clear my data</button>';
     $("#rs").innerHTML = resume(D, D.tpl);
   };
   r();
@@ -363,6 +374,7 @@ function initPreview() {
       r();
     }
     if (b.dataset.pdf) window.print();
+        if (b.dataset.wipe && wipe()) location.href = "create.html";
   };
 }
 if ($("#bd")) initBuilder();

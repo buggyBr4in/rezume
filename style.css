@@ -502,6 +502,15 @@ textarea.pill {
   cursor: pointer;
   font-weight: 700;
 }
+.next .wipe {
+  display: block;
+  margin: var(--s5) auto 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--muted);
+  background: transparent;
+  border: 2px solid var(--pink);
+}
 .bk {
   font-size: 16px;
   color: var(--muted);
