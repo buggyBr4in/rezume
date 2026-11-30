@@ -43,6 +43,17 @@ img {
   height: auto;
   display: block;
 }
+#socials-icon {
+  height: 45px;
+  width: 50px;
+  margin: 10px;
+}
+.anchor-div {
+  display: flex;
+  flex-direction: row;
+  flex: space-evenly;
+  justify-self: center;
+}
 a {
   color: inherit;
   text-decoration: none;
